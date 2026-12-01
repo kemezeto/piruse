@@ -2759,7 +2759,7 @@ textarea {
 
 .tool.is-error summary {
 	background: color-mix(in srgb, var(--danger) 7%, var(--surface));
-	box-shadow: inset 2px 0 0 var(--danger), inset 0 0 0 1px color-mix(in srgb, var(--danger) 16%, transparent);
+	box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--danger) 16%, transparent);
 }
 
 .tool[open] summary {
@@ -3098,6 +3098,74 @@ textarea {
 .icon-btn.primary:hover:not(:disabled) {
 	background: var(--td-brand-color-hover);
 	color: var(--td-text-color-anti);
+}
+
+.icon-btn.primary.stop {
+	position: relative;
+}
+
+.icon-btn.primary.stop::before,
+.icon-btn.primary.stop::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	border: 1.5px solid var(--brand);
+	border-radius: inherit;
+	opacity: 0;
+	pointer-events: none;
+	will-change: transform, opacity;
+	animation: stop-sonar 1.8s cubic-bezier(0.22, 0.61, 0.36, 1) infinite;
+}
+
+.icon-btn.primary.stop::after {
+	animation-delay: 0.9s;
+}
+
+.icon-btn.primary.stop .t-icon {
+	animation: stop-core-beam 0.9s ease-out infinite;
+}
+
+@keyframes stop-sonar {
+	0% {
+		transform: scale(1);
+		opacity: 0.8;
+	}
+	55% {
+		/* 补偿 ease-out 前期陡降，让环在生命周期前段保持可读 */
+		opacity: 0.34;
+	}
+	100% {
+		transform: scale(1.62);
+		opacity: 0;
+	}
+}
+
+@keyframes stop-core-beam {
+	0% {
+		opacity: 1;
+	}
+	45% {
+		opacity: 0.66;
+	}
+	100% {
+		opacity: 1;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.icon-btn.primary.stop::before {
+		animation: none;
+		transform: scale(1.22);
+		opacity: 0.3;
+	}
+
+	.icon-btn.primary.stop::after {
+		display: none;
+	}
+
+	.icon-btn.primary.stop .t-icon {
+		animation: stop-core-beam 1.8s ease-in-out infinite;
+	}
 }
 
 .icon-btn:disabled {

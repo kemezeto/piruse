@@ -7,3 +7,4 @@ sessions/
 .tmp/
 *:Zone.Identifier
 ./cursor/session.json
+/文档/问答.md

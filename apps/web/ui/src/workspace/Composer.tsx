@@ -54,7 +54,7 @@ export function Composer({
 					<div className="composer-bar-end">
 						{model}
 						{running ? (
-							<button type="button" className="icon-btn primary" title="Stop" aria-label="Stop" onClick={onAbort}>
+							<button type="button" className="icon-btn primary stop" title="Stop" aria-label="Stop" onClick={onAbort}>
 								<StopIcon size={14} />
 							</button>
 						) : (
